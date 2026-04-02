@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Friends ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: black;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* 📸 STORY CONTAINER */
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* 📸 IMAGES */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            background: black;  
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1s ease, transform 3s ease;
+        }
+
+        .active {
+            opacity: 1;
+        }
+
+        /* ⏳ PROGRESS BARS */
+        .progress {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            display: flex;
+            gap: 5px;
+            padding: 0 10px;
+            z-index: 10;
+        }
+
+        .bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: 0%;
+            background: white;
+            transition: width 3s linear;
+        }
+
+        /* ❤️ TEXT */
+        .caption {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            font-size: 22px;
+            background: rgba(0,0,0,0.4);
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow">
+
+    <!-- ⏳ PROGRESS -->
+    <div class="progress" id="progress"></div>
+
+    <!-- 📸 IMAGES -->
+    <img class="slide active" src="photo1.jpg">
+    <img class="slide" src="photo2.jpg">
+    <img class="slide" src="photo3.jpg">
+    <img class="slide" src="photo4.jpg">
+     <img class="slide" src="photo5.jpg">
+    <img class="slide" src="photo6.jpg">
+    <img class="slide" src="photo7.jpg">
+     <img class="slide" src="photo8.jpg">
+    <img class="slide" src="photo9.jpg">
+    <img class="slide" src="photo10.jpg">
+     <img class="slide" src="photo11.jpg">
+    <img class="slide" src="photo12.jpg">
+    <img class="slide" src="photo13.jpg"> 
+    <img class="slide" src="photo14.jpg">
+    <img class="slide" src="photo15.jpg">
+    <img class="slide" src="photo16.jpg">
+     <img class="slide" src="photo17.jpg">
+    <img class="slide" src="photo18.jpg">
+    <img class="slide" src="photo19.jpg">
+     <img class="slide" src="photo20.jpg">
+    <img class="slide" src="photo21.jpg">
+    <img class="slide" src="photo22.jpg">
+     <img class="slide" src="photo23.jpg">
+    <img class="slide" src="photo24.jpg">
+    <img class="slide" src="photo25.jpg"> 
+
+    <!-- ❤️ TEXT -->
+    <div class="caption" id="caption">My Friend ❤️</div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let index = 0;
+let slides = document.getElementsByClassName("slide");
+let caption = document.getElementById("caption");
+let music = document.getElementById("music");
+let progressContainer = document.getElementById("progress");
+
+let names = [
+    "Best Friend ❤️",
+    "My Team 💪",
+];
+
+// create progress bars
+for (let i = 0; i < slides.length; i++) {
+    let bar = document.createElement("div");
+    bar.className = "bar";
+
+    let fill = document.createElement("div");
+    fill.className = "fill";
+
+    bar.appendChild(fill);
+    progressContainer.appendChild(bar);
+}
+
+let fills = document.getElementsByClassName("fill");
+
+function showSlide(i) {
+    for (let s of slides) s.classList.remove("active");
+    slides[i].classList.add("active");
+
+    caption.innerText = names[i] || "My Friend ❤️";
+
+    // reset bars
+    for (let f of fills) f.style.width = "0%";
+
+    // animate current bar
+    fills[i].style.width = "100%";
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}
+
+// auto slide
+setInterval(nextSlide, 3000);
+
+// start first bar
+showSlide(0);
+
+// 🎵 tap control
+document.body.addEventListener("click", () => {
+    if (music.paused) {
+        music.play().catch(() => {});
+    } else {
+        music.pause();
+    }
+});
+</script>
+
+</body>
+</html>
